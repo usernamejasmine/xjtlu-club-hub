@@ -53,7 +53,7 @@ export default function ClubProfile() {
   return (
     <article key={club.id}>
       <header className="wrap pt-8 pb-10">
-        <Photo src={club.image} alt={`${club.name} cover illustration`} className="aspect-[4/3] sm:aspect-[21/9]" />
+        <Photo src={club.image} alt={`${club.name} cover photo`} className="aspect-[4/3] sm:aspect-[21/9]" />
         <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_18rem]">
           <div>
             <p className="eyebrow">{getCategory(club.category)?.name}</p>

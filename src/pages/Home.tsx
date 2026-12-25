@@ -35,9 +35,9 @@ export default function Home() {
           <p className="mt-8 text-sm text-muted">{clubs.length} demo clubs across {categories.length} interests</p>
         </div>
         <div className="grid aspect-square grid-cols-5 grid-rows-2 gap-3">
-          <Photo src="/images/culture.svg" alt="Illustration of students gathered around a table" className="col-span-3 row-span-2" />
+          <Photo src="/images/culture.jpg" alt="Rows of national flags strung above a street" className="col-span-3 row-span-2" />
           <Photo src="/images/music-2.svg" className="col-span-2" />
-          <Photo src="/images/swimming.svg" className="col-span-2" />
+          <Photo src="/images/swimming.jpg" className="col-span-2" />
         </div>
       </section>
 
