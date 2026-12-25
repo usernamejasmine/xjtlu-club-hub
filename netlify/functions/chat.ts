@@ -37,7 +37,15 @@ export default async (req: Request) => {
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({ model, messages: [{ role: 'system', content: system }, ...messages] }),
   })
-  if (!res.ok) return json({ error: 'The AI service returned an error.' }, 502)
+  if (!res.ok) {
+    // Keys and account ids are masked before anything is shown
+    const detail = (await res.text())
+      .replace(/xai-[\w*.-]+/g, '[key]')
+      .replace(/[0-9a-f]{8}-[0-9a-f-]{27}/gi, '[id]')
+      .slice(0, 300)
+    console.error('xAI error', res.status, detail)
+    return json({ error: 'The AI service returned an error.', upstreamStatus: res.status, detail }, 502)
+  }
 
   const content: string = (await res.json()).choices?.[0]?.message?.content ?? ''
   if (!content) return json({ error: 'Empty response from the AI service.' }, 502)
