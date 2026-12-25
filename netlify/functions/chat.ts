@@ -11,8 +11,8 @@ const json = (body: unknown, status = 200) =>
 export default async (req: Request) => {
   if (req.method !== 'POST') return json({ error: 'Method not allowed' }, 405)
   const key = process.env.XAI_API_KEY
-  const model = process.env.XAI_MODEL
-  if (!key || !model) return json({ error: 'The AI service is not configured.' }, 503)
+  const model = 'grok-4.3' // not a secret, so it is set here
+  if (!key) return json({ error: 'The AI service is not configured.' }, 503)
 
   let messages: { role: 'user' | 'assistant'; content: string }[]
   try {
@@ -38,13 +38,8 @@ export default async (req: Request) => {
     body: JSON.stringify({ model, messages: [{ role: 'system', content: system }, ...messages] }),
   })
   if (!res.ok) {
-    // Keys and account ids are masked before anything is shown
-    const detail = (await res.text())
-      .replace(/xai-[\w*.-]+/g, '[key]')
-      .replace(/[0-9a-f]{8}-[0-9a-f-]{27}/gi, '[id]')
-      .slice(0, 300)
-    console.error('xAI error', res.status, detail)
-    return json({ error: 'The AI service returned an error.', upstreamStatus: res.status, detail }, 502)
+    console.error('xAI request failed with status', res.status)
+    return json({ error: 'The AI service returned an error.', upstreamStatus: res.status }, 502)
   }
 
   const content: string = (await res.json()).choices?.[0]?.message?.content ?? ''

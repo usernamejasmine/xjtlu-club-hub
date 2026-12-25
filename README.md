@@ -27,9 +27,8 @@ Independent student project — not an official university platform. All content
 | Assistant logic | `src/services/` |
 
 ## Connecting a real AI model (not connected yet)
-`netlify/functions/chat.ts` is prepared for the xAI API. To enable it, set `VITE_AI_MODE=api`,
-`XAI_API_KEY` and `XAI_MODEL` (a model name from xAI's documentation) in Netlify and redeploy.
-It has not been tested against xAI.
+`netlify/functions/chat.ts` is prepared for the xAI API. To enable it, set `VITE_AI_MODE=api` and
+`XAI_API_KEY` in Netlify and redeploy. The model name is set in `netlify/functions/chat.ts`.
 
 The function limits each visitor to 10 requests per minute. This does not cap total spending, so also keep
 only a small prepaid balance in the xAI console and leave automatic top-up off.
